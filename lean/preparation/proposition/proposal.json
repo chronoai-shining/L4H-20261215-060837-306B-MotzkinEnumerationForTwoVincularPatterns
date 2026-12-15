@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\sigma_1=1\\underline{32}$ and $\\sigma_2=3\\underline{21}$. Let $\\mathrm{SC}_{\\sigma_1,\\sigma_2}$ be the right-greedy stack-sorting map whose stack simultaneously avoids $\\sigma_1$ and $\\sigma_2$.",
+      "id": "vincular-patterns",
+      "lean_fragment": "/-- The stack is listed from top to bottom. An existing stack avoids both patterns,\nso a new occurrence must start with the incoming entry. -/\ndef zhaoTable4BlocksPush (incoming : ℕ) : List ℕ → Bool\n  | [] => false\n  | upper :: rest =>\n      match rest with\n      | [] => false\n      | lower :: _ =>\n          decide (incoming < lower ∧ lower < upper) ||\n            decide (lower < upper ∧ upper < incoming) ||\n            zhaoTable4BlocksPush incoming rest",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Read the input from left to right and the stack from top to bottom. An underlined pair in a vincular pattern must occupy adjacent positions in the stack. Push the next input entry whenever the resulting stack avoids both patterns. If the push is blocked, pop the top entry to the output and retry the same input entry. After the input is exhausted, pop the remaining entries to the output.",
+      "id": "right-greedy-stack",
+      "lean_fragment": "/-- Return the updated stack and the entries popped while retrying this push. -/\ndef zhaoTable4Push (incoming : ℕ) : List ℕ → List ℕ × List ℕ\n  | [] => ([incoming], [])\n  | top :: rest =>\n      if zhaoTable4BlocksPush incoming (top :: rest) then\n        let (stack, popped) := zhaoTable4Push incoming rest\n        (stack, top :: popped)\n      else\n        (incoming :: top :: rest, [])\n\n/-- Process the remaining input and then pop the stack from top to bottom. -/\ndef zhaoTable4Sort : List ℕ → List ℕ → List ℕ\n  | [], stack => stack\n  | incoming :: input, stack =>\n      let (updated, popped) := zhaoTable4Push incoming stack\n      popped ++ zhaoTable4Sort input updated",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, write $\\mathrm{Sort}_n(\\mathrm{SC}_{\\sigma_1,\\sigma_2})$ for the permutations in $\\mathfrak{S}_n$ whose output under this map avoids the classical pattern $231$, or equivalently, that are sorted to the identity by the composite $s\\circ\\mathrm{SC}_{\\sigma_1,\\sigma_2}$, where $s$ is West's stack-sorting map.",
+      "id": "classical-output-test",
+      "lean_fragment": "def zhaoTable4Has231After (first : ℕ) : List ℕ → Bool\n  | [] => false\n  | second :: rest =>\n      (decide (first < second) && rest.any (fun third => decide (third < first))) ||\n        zhaoTable4Has231After first rest\n\n/-- Classical 231 containment. The three output positions may have gaps. -/\ndef zhaoTable4Has231 : List ℕ → Bool\n  | [] => false\n  | first :: rest => zhaoTable4Has231After first rest || zhaoTable4Has231 rest",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, write $\\mathrm{Sort}_n(\\mathrm{SC}_{\\sigma_1,\\sigma_2})$ for the permutations in $\\mathfrak{S}_n$ whose output under this map avoids the classical pattern $231$, or equivalently, that are sorted to the identity by the composite $s\\circ\\mathrm{SC}_{\\sigma_1,\\sigma_2}$, where $s$ is West's stack-sorting map.",
+      "id": "permutation-domain-and-count",
+      "lean_fragment": "def zhaoTable4SortingClassSize (n : ℕ) : ℕ :=\n  ((Finset.univ : Finset (Equiv.Perm (Fin n))).filter fun π =>\n    zhaoTable4Has231 (zhaoTable4Sort (List.ofFn (fun i => (π i).val)) []) = false).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Motzkin numbers are indexed by $M_0=1$, $M_1=1$, $M_2=2$, $M_3=4$. One formula for the indexing used here is\n$$\nM_n=\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\binom{n}{2k}\\frac{\\binom{2k}{k}}{k+1}.\n$$",
+      "id": "motzkin-number",
+      "lean_fragment": "/-- The nth Motzkin number, summing over the number of up steps of a Motzkin path. -/\ndef zhaoTable4Motzkin (n : ℕ) : ℕ :=\n  Finset.sum (Finset.range (n / 2 + 1)) fun k =>\n    Nat.choose n (2 * k) * (Nat.choose (2 * k) k / (k + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Zhao conjectures that for every $n\\ge 1$,\n$$\n\\bigl|\\mathrm{Sort}_n(\\mathrm{SC}_{1\\underline{32},\\,3\\underline{21}})\\bigr| = M_n,\n$$\nwhere $M_n$ is the $n$th Motzkin number (OEIS A001006).",
+      "id": "positive-length-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → zhaoTable4SortingClassSize n = zhaoTable4Motzkin n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-54352f2ec5d8898cbfb6c01b546fb9575071d7ef",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition makes the two stack restrictions explicit, counts the permutations whose first output avoids classical 231, and compares the count with the Motzkin number.",
+      "credit": "William Zhao proposed this enumeration in the Motzkin row of Table 4 of his 2024 preprint. The table identifies the sequence as OEIS A001006.",
+      "motivation": "Count the permutations sortable by a right-greedy stack with two specified adjacency restrictions followed by West’s stack. The conjecture predicts Motzkin numbers for every positive length.",
+      "statement": "Let $\\sigma_1=1\\underline{32}$ and $\\sigma_2=3\\underline{21}$. Let $\\mathrm{SC}_{\\sigma_1,\\sigma_2}$ be the right-greedy stack-sorting map whose stack simultaneously avoids $\\sigma_1$ and $\\sigma_2$. For each positive integer $n$, write $\\mathrm{Sort}_n(\\mathrm{SC}_{\\sigma_1,\\sigma_2})$ for the permutations in $\\mathfrak{S}_n$ whose output under this map avoids the classical pattern $231$, or equivalently, that are sorted to the identity by the composite $s\\circ\\mathrm{SC}_{\\sigma_1,\\sigma_2}$, where $s$ is West's stack-sorting map.\n\nZhao conjectures that for every $n\\ge 1$,\n$$\n\\bigl|\\mathrm{Sort}_n(\\mathrm{SC}_{1\\underline{32},\\,3\\underline{21}})\\bigr| = M_n,\n$$\nwhere $M_n$ is the $n$th Motzkin number (OEIS A001006).",
+      "title": "Motzkin enumeration for the stack avoiding 1-32 and 3-21"
+    },
+    "zh": {
+      "contribution": "Lean 命题明确两项栈内规避条件，计数首次输出规避经典模式 231 的排列，并将计数与相应的 Motzkin 数比较。",
+      "credit": "William Zhao 在 2024 年预印本第 5 节第 21 页表 4 的 Motzkin 数一行提出这项枚举猜想。表中标明数列为 OEIS A001006。",
+      "motivation": "计数先经过同时规避两种带相邻约束模式的右贪心栈、再由 West 的栈排成恒等排列的输入。猜想预言各正长度的计数均为 Motzkin 数。",
+      "statement": "设 $\\sigma_1=1\\underline{32}$，$\\sigma_2=3\\underline{21}$。令 $\\mathrm{SC}_{\\sigma_1,\\sigma_2}$ 为右贪心栈排序映射，其栈同时规避 $\\sigma_1$ 和 $\\sigma_2$。对每个正整数 $n$，用 $\\mathrm{Sort}_n(\\mathrm{SC}_{\\sigma_1,\\sigma_2})$ 表示 $\\mathfrak{S}_n$ 中经该映射输出规避经典模式 $231$ 的排列所成的集合。等价地，这些排列经复合映射 $s\\circ\\mathrm{SC}_{\\sigma_1,\\sigma_2}$ 排成恒等排列，其中 $s$ 为 West 的栈排序映射。\n\nZhao 猜想，对每个 $n\\ge 1$，\n$$\n\\bigl|\\mathrm{Sort}_n(\\mathrm{SC}_{1\\underline{32},\\,3\\underline{21}})\\bigr| = M_n,\n$$\n其中 $M_n$ 为第 $n$ 个 Motzkin 数（OEIS A001006）。",
+      "title": "规避 1-32 与 3-21 的栈的 Motzkin 数计数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-060837-306B-MotzkinEnumerationForTwoVincularPatterns",
+  "review_scope": {
+    "boundary_cases": "The target starts at n=1. Pattern tests require three entries. The closed sum includes k=0 and k=floor(n/2) and uses k+1 as the denominator.",
+    "correspondence": {
+      "conclusion": "For every positive length, the number of first-pass outputs avoiding classical 231 counted by their input permutations equals the Motzkin number.",
+      "correspondence": "The stack invariant accounts for all forbidden occurrences. The output predicate implements Lemma 3.1. Fin n and the one-based alphabet are order-isomorphic and the sum equals A001006 with index n.",
+      "definitions": "The two vincular constraints, right-greedy stack operations, classical output avoidance, finite permutation set, and Motzkin sum are explicit.",
+      "hypotheses": "All positive integer lengths. The first stack is empty initially and scans a permutation once, preserving both avoidance restrictions.",
+      "reviewer": "site-review-iAPeFKgP4LH-HZvhlHPK1Fo5AqrL7U3E6D__4wM42vw",
+      "scope": "The frozen representative is the left pair. Equality of sorting classes also covers the right pair in this row under L4H-20261215-060837-306B-MotzkinEnumerationForTwoVincularPatterns. Corollary 3.16 concerns a single different stack constraint.",
+      "source_statement": "William Zhao, Stack-Sorting with Stacks Avoiding Vincular Patterns, arXiv:2410.17057v1, §5, Table 4, printed and PDF page 21, left pair of the M_n / A001006 row and the conjecture sentence immediately below."
+    },
+    "dependencies": "Zhao §1 and §2.1 for the algorithm and underlining, §3 Lemma 3.1 for classical 231, and §5 Table 4 for the class and Motzkin index. The target uses Mathlib finite enumeration and natural binomial coefficients.",
+    "domains": "Lengths are natural numbers. Inputs are permutations of the n-element ordered alphabet. Stack and output entries use distinct natural-number labels.",
+    "nonvacuity": "Positive lengths exist and the initial small cases count 1, 2 and 4 permutations at lengths 1, 2 and 3 respectively.",
+    "preparer": "site-publication-54352f2ec5d8898cbfb6c01b546fb9575071d7ef",
+    "reviewer": "site-review-iAPeFKgP4LH-HZvhlHPK1Fo5AqrL7U3E6D__4wM42vw",
+    "source_sha256": "32b7bd12db680a2c7eba0c90dfafef3b2fb947bb79856e2934788b584970475b",
+    "target_digest": "31eb0c31c02e350823aed14168a18aa749a95460d564fade03195f8ead01a3d7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "William Zhao"
+    ],
+    "locator": "Section 5, Table 4, page 21, left-hand pattern pair in the Motzkin row and the conjecture sentence immediately below the table.",
+    "path": "README.md",
+    "prior_credit": "William Zhao proposed the enumeration in Table 4 on the basis of computational results. The table identifies the Motzkin numbers with OEIS A001006.",
+    "revision": "54352f2ec5d8898cbfb6c01b546fb9575071d7ef",
+    "sha256": "32b7bd12db680a2c7eba0c90dfafef3b2fb947bb79856e2934788b584970475b"
+  },
+  "source_digest": "32b7bd12db680a2c7eba0c90dfafef3b2fb947bb79856e2934788b584970475b",
+  "sources": {
+    "README.md": {
+      "sha256": "32b7bd12db680a2c7eba0c90dfafef3b2fb947bb79856e2934788b584970475b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The stack is listed from top to bottom. An existing stack avoids both patterns,\nso a new occurrence must start with the incoming entry. -/\ndef zhaoTable4BlocksPush (incoming : ℕ) : List ℕ → Bool\n  | [] => false\n  | upper :: rest =>\n      match rest with\n      | [] => false\n      | lower :: _ =>\n          decide (incoming < lower ∧ lower < upper) ||\n            decide (lower < upper ∧ upper < incoming) ||\n            zhaoTable4BlocksPush incoming rest\n\n/-- Return the updated stack and the entries popped while retrying this push. -/\ndef zhaoTable4Push (incoming : ℕ) : List ℕ → List ℕ × List ℕ\n  | [] => ([incoming], [])\n  | top :: rest =>\n      if zhaoTable4BlocksPush incoming (top :: rest) then\n        let (stack, popped) := zhaoTable4Push incoming rest\n        (stack, top :: popped)\n      else\n        (incoming :: top :: rest, [])\n\n/-- Process the remaining input and then pop the stack from top to bottom. -/\ndef zhaoTable4Sort : List ℕ → List ℕ → List ℕ\n  | [], stack => stack\n  | incoming :: input, stack =>\n      let (updated, popped) := zhaoTable4Push incoming stack\n      popped ++ zhaoTable4Sort input updated\n\ndef zhaoTable4Has231After (first : ℕ) : List ℕ → Bool\n  | [] => false\n  | second :: rest =>\n      (decide (first < second) && rest.any (fun third => decide (third < first))) ||\n        zhaoTable4Has231After first rest\n\n/-- Classical 231 containment. The three output positions may have gaps. -/\ndef zhaoTable4Has231 : List ℕ → Bool\n  | [] => false\n  | first :: rest => zhaoTable4Has231After first rest || zhaoTable4Has231 rest\n\ndef zhaoTable4SortingClassSize (n : ℕ) : ℕ :=\n  ((Finset.univ : Finset (Equiv.Perm (Fin n))).filter fun π =>\n    zhaoTable4Has231 (zhaoTable4Sort (List.ofFn (fun i => (π i).val)) []) = false).card\n\n/-- The nth Motzkin number, summing over the number of up steps of a Motzkin path. -/\ndef zhaoTable4Motzkin (n : ℕ) : ℕ :=\n  Finset.sum (Finset.range (n / 2 + 1)) fun k =>\n    Nat.choose n (2 * k) * (Nat.choose (2 * k) k / (k + 1))\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → zhaoTable4SortingClassSize n = zhaoTable4Motzkin n\n",
+    "state": "preparing",
+    "target_digest": "31eb0c31c02e350823aed14168a18aa749a95460d564fade03195f8ead01a3d7"
+  },
+  "target_id": "proposition"
+}
