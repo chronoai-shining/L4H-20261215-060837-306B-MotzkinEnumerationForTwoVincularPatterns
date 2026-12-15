@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "31eb0c31c02e350823aed14168a18aa749a95460d564fade03195f8ead01a3d7",
-      "source": {
-        "revision": "54352f2ec5d8898cbfb6c01b546fb9575071d7ef",
-        "path": "README.md",
-        "sha256": "32b7bd12db680a2c7eba0c90dfafef3b2fb947bb79856e2934788b584970475b",
-        "authors": [
-          "William Zhao"
-        ],
-        "locator": "Section 5, Table 4, page 21, left-hand pattern pair in the Motzkin row and the conjecture sentence immediately below the table.",
-        "prior_credit": "William Zhao proposed the enumeration in Table 4 on the basis of computational results. The table identifies the Motzkin numbers with OEIS A001006."
-      },
       "reading": {
         "en": {
           "statement": "Let $\\sigma_1=1\\underline{32}$ and $\\sigma_2=3\\underline{21}$. Let $\\mathrm{SC}_{\\sigma_1,\\sigma_2}$ be the right-greedy stack-sorting map whose stack simultaneously avoids $\\sigma_1$ and $\\sigma_2$. For each positive integer $n$, write $\\mathrm{Sort}_n(\\mathrm{SC}_{\\sigma_1,\\sigma_2})$ for the permutations in $\\mathfrak{S}_n$ whose output under this map avoids the classical pattern $231$, or equivalently, that are sorted to the identity by the composite $s\\circ\\mathrm{SC}_{\\sigma_1,\\sigma_2}$, where $s$ is West's stack-sorting map.\n\nZhao conjectures that for every $n\\ge 1$,\n$$\n\\bigl|\\mathrm{Sort}_n(\\mathrm{SC}_{1\\underline{32},\\,3\\underline{21}})\\bigr| = M_n,\n$$\nwhere $M_n$ is the $n$th Motzkin number (OEIS A001006).",
@@ -35,7 +23,43 @@
           "title": "规避 1-32 与 3-21 的栈的 Motzkin 数计数猜想",
           "value": "这项猜想预言，在栈排序过程中同时规避两种带相邻约束的模式所得到的排序类由 Motzkin 数计数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The target starts at n=1. Pattern tests require three entries. The closed sum includes k=0 and k=floor(n/2) and uses k+1 as the denominator.",
+        "correspondence": {
+          "conclusion": "For every positive length, the number of first-pass outputs avoiding classical 231 counted by their input permutations equals the Motzkin number.",
+          "correspondence": "The stack invariant accounts for all forbidden occurrences. The output predicate implements Lemma 3.1. Fin n and the one-based alphabet are order-isomorphic and the sum equals A001006 with index n.",
+          "definitions": "The two vincular constraints, right-greedy stack operations, classical output avoidance, finite permutation set, and Motzkin sum are explicit.",
+          "hypotheses": "All positive integer lengths. The first stack is empty initially and scans a permutation once, preserving both avoidance restrictions.",
+          "reviewer": "site-review-iAPeFKgP4LH-HZvhlHPK1Fo5AqrL7U3E6D__4wM42vw",
+          "scope": "The frozen representative is the left pair. Equality of sorting classes also covers the right pair in this row under L4H-20261215-060837-306B-MotzkinEnumerationForTwoVincularPatterns. Corollary 3.16 concerns a single different stack constraint.",
+          "source_statement": "William Zhao, Stack-Sorting with Stacks Avoiding Vincular Patterns, arXiv:2410.17057v1, §5, Table 4, printed and PDF page 21, left pair of the M_n / A001006 row and the conjecture sentence immediately below."
+        },
+        "dependencies": "Zhao §1 and §2.1 for the algorithm and underlining, §3 Lemma 3.1 for classical 231, and §5 Table 4 for the class and Motzkin index. The target uses Mathlib finite enumeration and natural binomial coefficients.",
+        "domains": "Lengths are natural numbers. Inputs are permutations of the n-element ordered alphabet. Stack and output entries use distinct natural-number labels.",
+        "evidence": {
+          "audit_sha256": "a53e8e7b6bfb2b4d6f842366bf18e596ec472cdf67c30ce438fd69cea9b0da52",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4c05d389dc37d4c542537bf1215988cad41d138109c7badbae53a81195e97099"
+        },
+        "nonvacuity": "Positive lengths exist and the initial small cases count 1, 2 and 4 permutations at lengths 1, 2 and 3 respectively.",
+        "preparer": "site-publication-54352f2ec5d8898cbfb6c01b546fb9575071d7ef",
+        "reviewer": "site-review-iAPeFKgP4LH-HZvhlHPK1Fo5AqrL7U3E6D__4wM42vw",
+        "source_sha256": "32b7bd12db680a2c7eba0c90dfafef3b2fb947bb79856e2934788b584970475b",
+        "target_digest": "31eb0c31c02e350823aed14168a18aa749a95460d564fade03195f8ead01a3d7"
+      },
+      "source": {
+        "authors": [
+          "William Zhao"
+        ],
+        "locator": "Section 5, Table 4, page 21, left-hand pattern pair in the Motzkin row and the conjecture sentence immediately below the table.",
+        "path": "README.md",
+        "prior_credit": "William Zhao proposed the enumeration in Table 4 on the basis of computational results. The table identifies the Motzkin numbers with OEIS A001006.",
+        "revision": "54352f2ec5d8898cbfb6c01b546fb9575071d7ef",
+        "sha256": "32b7bd12db680a2c7eba0c90dfafef3b2fb947bb79856e2934788b584970475b"
+      },
+      "state": "ready",
+      "target_digest": "31eb0c31c02e350823aed14168a18aa749a95460d564fade03195f8ead01a3d7"
     }
   }
 }

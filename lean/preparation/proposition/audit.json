@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Stacks of size zero or one have no adjacent pair. The adjacent pair in an occurrence can be lower than the old stack top.",
+      "clause": "vincular-patterns",
+      "conclusion": "The push is blocked exactly when at least one of the two prescribed patterns occurs in the candidate stack.",
+      "definitions": "The incoming entry is the leftmost entry in any newly created occurrence. For an adjacent pair upper, lower, the inequalities incoming < lower < upper and lower < upper < incoming realize 1-32 and 3-21, respectively.",
+      "dependencies": "The pattern definition in Zhao §2.1 uses positional adjacency. Suffix recursion considers every neighboring pair.",
+      "hypotheses": "The old stack avoids both patterns and its entries and the incoming entry are distinct.",
+      "nonvacuity": "Incoming 1 with stack [3,2] witnesses the first pattern, and incoming 3 with stack [2,1] witnesses the second.",
+      "quantifiers": "For every adjacent pair in the current stack, considered from top to bottom.",
+      "scope_and_credit": "Zhao §5, page 21, Table 4, left pair in the A001006 row. Both underlines cover the second and third positions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty stack accepts the next value. An empty input emits the entire remaining stack. Each retry reduces the stack length.",
+      "clause": "right-greedy-stack",
+      "conclusion": "The recursive functions give the first-pass output of the right-greedy stack avoiding both patterns.",
+      "definitions": "The stack list has its top at the head. Each denied push pops the head and retries the same input on the tail. Popped entries are concatenated in chronological order. When input is empty, the stack list is emitted top to bottom.",
+      "dependencies": "The accepted-push invariant uses zhaoTable4BlocksPush. The rules follow §1 Figures 1–4 and their extension to two prohibited patterns in §5.",
+      "hypotheses": "The initial stack is empty. Popping its top preserves avoidance, since this removes a prefix and preserves the remaining adjacency.",
+      "nonvacuity": "Legal and denied pushes both occur, for example during the run on input 1423.",
+      "quantifiers": "For each next input entry, retry until the push is permitted, then process the rest of the input.",
+      "scope_and_credit": "Zhao’s two restrictions apply to the same first stack.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Outputs of lengths zero, one and two avoid 231. The subsequence 3,4,1 in output 3241 at indices 1,3,4 verifies that a gap is allowed.",
+      "clause": "classical-output-test",
+      "conclusion": "Boolean false means the output belongs to Av(231), which is equivalent to sorting to the identity under the subsequent West map.",
+      "definitions": "For entries first, second, third in that order, third < first < second is classical 231. Recursion can skip first and second positions and List.any can choose any eligible remaining third position.",
+      "dependencies": "Zhao §3, Lemma 3.1 (Knuth), characterizes the permutations sorted to the identity under West’s map.",
+      "hypotheses": "The input to this predicate is the first-pass output, a permutation of the original entries.",
+      "nonvacuity": "The ordered word 123 passes and the word 231 fails the avoidance test.",
+      "quantifiers": "Search all triples of increasing output indices i<j<k.",
+      "scope_and_credit": "The restriction on the output is classical 231. The first stack uses the two vincular patterns.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=1 and n=2 all permutations are counted, yielding 1 and 2. At n=0 the helper counts the empty permutation.",
+      "clause": "permutation-domain-and-count",
+      "conclusion": "The cardinality of the filtered finset is the size of the sorting class for that length.",
+      "definitions": "Finset.univ enumerates Equiv.Perm (Fin n). List.ofFn reads a permutation in index order and .val uses values 0 through n−1. The order-preserving shift by 1 identifies these with permutations of 1 through n.",
+      "dependencies": "Uses the right-greedy computation and classical 231 predicate above. Strict comparisons are invariant under the alphabet shift.",
+      "hypotheses": "The first stack starts empty and the Boolean output predicate is tested for false.",
+      "nonvacuity": "There is one permutation of length one. At length three, some permutations pass and others fail.",
+      "quantifiers": "At each length n, every permutation of the length-n alphabet is tested once.",
+      "scope_and_credit": "The counted set is Sort_n(SC) in the caption of Zhao’s Table 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 and n=1 the only summand has k=0 and equals 1. At n=2 and n=3 the values are 2 and 4.",
+      "clause": "motzkin-number",
+      "conclusion": "Natural-number division gives the exact Catalan factor before multiplication by the binomial coefficient for the chosen positions.",
+      "definitions": "The range of size n/2+1 includes the last index. Choosing 2k nonhorizontal positions leaves a Dyck path with k up steps and k down steps. The Catalan factor counts those paths.",
+      "dependencies": "Use the Dyck-path Catalan count binom(2k,k)/(k+1).",
+      "hypotheses": "Each denominator k+1 is positive and exactly divides the central binomial coefficient. The relation 2k≤n holds on the sum range.",
+      "nonvacuity": "For every n the all-horizontal path contributes the k=0 term.",
+      "quantifiers": "Sum over all integers k from zero through floor(n/2), inclusive.",
+      "scope_and_credit": "Zhao prints M_n and OEIS A001006. The binomial sum expresses that same sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first asserted length is n=1. Although both helpers also give 1 at n=0, zero is outside the target implication’s positive-length hypothesis.",
+      "clause": "positive-length-equality",
+      "conclusion": "The class cardinality equals M_n for every positive length.",
+      "definitions": "Both sides are natural numbers. The left side counts the specified sorting class and the right side is the n-th Motzkin number.",
+      "dependencies": "Uses the exact cardinality and closed Motzkin sum documented above.",
+      "hypotheses": "The only length hypothesis is positivity. Membership in the class incorporates the two stack constraints and the classical output test.",
+      "nonvacuity": "n=1 satisfies the hypothesis. Independent exhaustive checks of lengths 1 through 8 gave 1, 2, 4, 9, 21, 51, 127, 323 for both pattern pairs.",
+      "quantifiers": "For every natural number n with 0<n, with no upper bound.",
+      "scope_and_credit": "Table 4 and the immediately following sentence on page 21 present the conjecture. The equality of the two sorting classes lets the same positive-length statement cover both entries of the A001006 row under L4H-20261215-060837-306B-MotzkinEnumerationForTwoVincularPatterns.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4c05d389dc37d4c542537bf1215988cad41d138109c7badbae53a81195e97099",
+  "repository": "lean4human/L4H-20261215-060837-306B-MotzkinEnumerationForTwoVincularPatterns",
+  "reviewer_operation": "site-review-iAPeFKgP4LH-HZvhlHPK1Fo5AqrL7U3E6D__4wM42vw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The sentence immediately below Table 4 reads “We leave the proof of these results tabulated in Table 4 as conjectures.” The left A001006 entry says M_n for 1-32 and 3-21. The surrounding paragraph specifies a stack avoiding both patterns. The count in the target captures the full positive-length assertion for that entry, so either a proof or a disproof resolves the corresponding source question. The English mathematical blocks are continuous in the frozen README. The Chinese title, statement and assumptions were checked in the administrator readback from the same revision. KaTeX 0.19.1 parsed all 15 statement and 5 assumption expressions in each language. The ordered TeX expressions match across the languages, including the two positions under each underline. The saved Zhao reference records William Zhao, 2024, arXiv:2410.17057v1, the exact row and the conjecture sentence, with role original-conjecture. A001006 is a sequence reference. Let A be 1-32, R be 3-21, and L be 32-1. In a word avoiding A and classical 231, R and L occur together. From an L witness a>b>c with a and b adjacent, take the first entry e after b below b. If e immediately follows b, a,b,e witnesses R. Otherwise the predecessor d of e satisfies d>b and b,d,e witnesses 231. From an R witness a>b>c with b and c adjacent, take the immediate successor y of a. If y<c, y,b,c witnesses A. If y>a, a,y,c witnesses 231. Otherwise a,y,c witnesses L. At the first different push decision the candidate xS avoids A because one run accepts it, so it contains 231. A witness already in S persists in both outputs. Otherwise write the witness x,y,z with z<x<y. The accepting run outputs x,y,z in this order, since entries already on the stack keep their relative pop order. The rejecting run can push x at the latest when y reaches the top. Removing an initial segment of S preserves the suffix and its adjacency, so it cannot create A in the candidate stack. When checking L, x<y prevents a new L starting with x. When checking R, a new R starting with x would have an adjacent descending pair below y whose larger value is below x, and that pair together with y would already form R in S. Thus the rejecting run also retains the witness x,y,z in its final output. With no differing decision the outputs coincide. This proves equality of the two sorting classes at every length. On input 1423 the two first-pass outputs are 3241 and 2341, respectively. Table 1 and Corollary 3.16, printed and PDF page 8 for the corollary, prove the Motzkin count for the single stack pattern 32-1. For input 2314 the single-pattern output 4132 avoids classical 231 and the frozen pair outputs 3412 which contains it. For input 2413 the single-pattern output 3142 contains classical 231 and the frozen pair outputs 4312 which avoids it. The single-pattern theorem concerns a different class already at length four, and the fixed material supplies no transfer of its enumeration to the frozen two-pattern class. The paper places results for two classical patterns in references [2] and [3]. Both frozen patterns impose vincular adjacency. The 15-entry targeted catalogue snapshot contains no older equivalent. The known Zhao entries concern preimages, another enumeration, or single-pattern equivalence. The catalogue finding is limited to the supplied snapshot.",
+  "source_digest": "32b7bd12db680a2c7eba0c90dfafef3b2fb947bb79856e2934788b584970475b",
+  "target_id": "proposition"
+}
