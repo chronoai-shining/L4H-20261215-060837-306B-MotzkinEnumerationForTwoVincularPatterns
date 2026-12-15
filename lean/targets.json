@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-060837-306B-MotzkinEnumerationForTwoVincularPatterns",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "31eb0c31c02e350823aed14168a18aa749a95460d564fade03195f8ead01a3d7",
+      "source": {
+        "revision": "54352f2ec5d8898cbfb6c01b546fb9575071d7ef",
+        "path": "README.md",
+        "sha256": "32b7bd12db680a2c7eba0c90dfafef3b2fb947bb79856e2934788b584970475b",
+        "authors": [
+          "William Zhao"
+        ],
+        "locator": "Section 5, Table 4, page 21, left-hand pattern pair in the Motzkin row and the conjecture sentence immediately below the table.",
+        "prior_credit": "William Zhao proposed the enumeration in Table 4 on the basis of computational results. The table identifies the Motzkin numbers with OEIS A001006."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $\\sigma_1=1\\underline{32}$ and $\\sigma_2=3\\underline{21}$. Let $\\mathrm{SC}_{\\sigma_1,\\sigma_2}$ be the right-greedy stack-sorting map whose stack simultaneously avoids $\\sigma_1$ and $\\sigma_2$. For each positive integer $n$, write $\\mathrm{Sort}_n(\\mathrm{SC}_{\\sigma_1,\\sigma_2})$ for the permutations in $\\mathfrak{S}_n$ whose output under this map avoids the classical pattern $231$, or equivalently, that are sorted to the identity by the composite $s\\circ\\mathrm{SC}_{\\sigma_1,\\sigma_2}$, where $s$ is West's stack-sorting map.\n\nZhao conjectures that for every $n\\ge 1$,\n$$\n\\bigl|\\mathrm{Sort}_n(\\mathrm{SC}_{1\\underline{32},\\,3\\underline{21}})\\bigr| = M_n,\n$$\nwhere $M_n$ is the $n$th Motzkin number (OEIS A001006).",
+          "title": "Motzkin enumeration for the stack avoiding 1-32 and 3-21",
+          "value": "The conjecture predicts a Motzkin enumeration for a sorting class defined by simultaneous avoidance of two specific vincular patterns during stack sorting."
+        },
+        "zh": {
+          "statement": "设 $\\sigma_1=1\\underline{32}$，$\\sigma_2=3\\underline{21}$。令 $\\mathrm{SC}_{\\sigma_1,\\sigma_2}$ 为右贪心栈排序映射，其栈同时规避 $\\sigma_1$ 和 $\\sigma_2$。对每个正整数 $n$，用 $\\mathrm{Sort}_n(\\mathrm{SC}_{\\sigma_1,\\sigma_2})$ 表示 $\\mathfrak{S}_n$ 中经该映射输出规避经典模式 $231$ 的排列所成的集合。等价地，这些排列经复合映射 $s\\circ\\mathrm{SC}_{\\sigma_1,\\sigma_2}$ 排成恒等排列，其中 $s$ 为 West 的栈排序映射。\n\nZhao 猜想，对每个 $n\\ge 1$，\n$$\n\\bigl|\\mathrm{Sort}_n(\\mathrm{SC}_{1\\underline{32},\\,3\\underline{21}})\\bigr| = M_n,\n$$\n其中 $M_n$ 为第 $n$ 个 Motzkin 数（OEIS A001006）。",
+          "title": "规避 1-32 与 3-21 的栈的 Motzkin 数计数猜想",
+          "value": "这项猜想预言，在栈排序过程中同时规避两种带相邻约束的模式所得到的排序类由 Motzkin 数计数。"
+        }
+      }
+    }
+  }
 }
